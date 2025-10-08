@@ -5,8 +5,13 @@ document.body.innerHTML = `
   <p>Example image asset: <img src="${exampleIconUrl}" class="icon" /></p>
 `;
 console.log("hello!");
+
+const counterDiv: HTMLDivElement = document.createElement("div");
+let counter: number = 0;
+counterDiv.textContent = `${counter} cookies`;
+document.body.append(counterDiv);
+
 const button = document.createElement("button");
-// let counter = 0;
 button.textContent = "💜";
 button.id = "clicker";
 document.body.append(button);
