@@ -16,8 +16,8 @@ button.textContent = "💜";
 button.id = "clicker";
 document.body.append(button);
 
-// addEventListener("click", () => {
-//   counter++;
-//   document.getElementById("counter")!.textContent = counter.toString();
-//   console.log("Button clicked", counter);
-// });
+addEventListener("click", () => {
+  counter++;
+  document.getElementById("counter")!.textContent = counter.toString();
+  console.log("Button clicked", counter);
+});
