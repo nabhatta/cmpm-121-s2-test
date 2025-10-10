@@ -18,6 +18,6 @@ document.body.append(button);
 
 addEventListener("click", () => {
   counter++;
-  document.getElementById("counter")!.textContent = counter.toString();
+  counterDiv.textContent = `${counter} cookies`;
   console.log("Button clicked", counter);
 });
