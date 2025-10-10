@@ -21,3 +21,9 @@ addEventListener("click", () => {
   counterDiv.textContent = `${counter} cookies`;
   console.log("Button clicked", counter);
 });
+
+setInterval(() => {
+  counter++;
+  counterDiv.textContent = `${counter} cookies`;
+  console.log("Auto increment", counter);
+}, 1000);
