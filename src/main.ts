@@ -22,8 +22,16 @@ addEventListener("click", () => {
   console.log("Button clicked", counter);
 });
 
-setInterval(() => {
-  counter++;
-  counterDiv.textContent = `${counter} cookies`;
-  console.log("Auto increment", counter);
-}, 1000);
+let lastTime: number | null = null;
+
+function animate(now: number) {
+  if (lastTime !== null) {
+    const dt = (now - lastTime) / 1000; // seconds since last frame
+    counter += dt; // grows by 1 per second
+    counterDiv.textContent = `${counter.toFixed(2)} cookies`;
+  }
+  lastTime = now;
+  requestAnimationFrame(animate);
+}
+
+requestAnimationFrame(animate);
