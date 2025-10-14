@@ -14,6 +14,10 @@ let counter: number = 0;
 let growthRate: number = 0;
 let countA = 0, countB = 0, countC = 0;
 
+let costA = 10;
+let costB = 100;
+let costC = 1000;
+
 counterDiv.textContent = `0 cookies`;
 rateDiv.textContent = `0 cookies/sec`;
 itemDiv.textContent = `A: 0 | B: 0 | C: 0`;
@@ -25,51 +29,60 @@ button.id = "clicker";
 document.body.append(button);
 
 const buyButtonA = document.createElement("button");
-buyButtonA.textContent = "Buy A (10 cookies, +0.1/sec)";
+// buyButtonA.textContent = "Buy A (10 cookies, +0.1/sec)";
 buyButtonA.disabled = true;
 document.body.append(buyButtonA);
 
 const buyButtonB = document.createElement("button");
-buyButtonB.textContent = "Buy B (100 cookies, +2/sec)";
+// buyButtonB.textContent = "Buy B (100 cookies, +2/sec)";
 buyButtonB.disabled = true;
 document.body.append(buyButtonB);
 
 const buyButtonC = document.createElement("button");
-buyButtonC.textContent = "Buy C (1000 cookies, +50/sec)";
+// buyButtonC.textContent = "Buy C (1000 cookies, +50/sec)";
 buyButtonC.disabled = true;
 document.body.append(buyButtonC);
+
+function updateButtonLabels() {
+  buyButtonA.textContent = `Buy A (${costA.toFixed(2)} cookies, +0.1/sec)`;
+  buyButtonB.textContent = `Buy B (${costB.toFixed(2)} cookies, +2/sec)`;
+  buyButtonC.textContent = `Buy C (${costC.toFixed(2)} cookies, +50/sec)`;
+}
+
+updateButtonLabels();
 
 addEventListener("click", (e) => {
   const target = e.target as HTMLElement | null;
   if (target?.id == "clicker") {
     counter += 1;
   }
-  if (target?.id === "clicker") {
-    counter += 1;
-  }
-  if (target === buyButtonA && counter >= 10) {
-    counter -= 10;
+  if (target === buyButtonA && counter >= costA) {
+    counter -= costA;
     growthRate += 0.1;
     countA++;
+    costA *= 1.15;
   }
-  if (target === buyButtonB && counter >= 100) {
-    counter -= 100;
+  if (target === buyButtonB && counter >= costB) {
+    counter -= costB;
     growthRate += 2.0;
     countB++;
+    costB *= 1.15;
   }
-  if (target === buyButtonC && counter >= 1000) {
-    counter -= 1000;
+  if (target === buyButtonC && counter >= costC) {
+    counter -= costC;
     growthRate += 50;
     countC++;
+    costC *= 1.15;
   }
 
   counterDiv.textContent = `${counter.toFixed(2)} cookies`;
   rateDiv.textContent = `${growthRate.toFixed(2)} cookies/sec`;
   itemDiv.textContent = `A: ${countA} | B: ${countB} | C: ${countC}`;
+  updateButtonLabels();
 
-  buyButtonA.disabled = counter < 10;
-  buyButtonA.disabled = counter < 100;
-  buyButtonC.disabled = counter < 1000;
+  buyButtonA.disabled = counter < costA;
+  buyButtonB.disabled = counter < costB;
+  buyButtonC.disabled = counter < costC;
 });
 
 let lastTime: number | null = null;
@@ -78,12 +91,15 @@ function animate(now: number) {
   if (lastTime !== null) {
     const dt = (now - lastTime) / 1000;
     counter += growthRate * dt;
+
     counterDiv.textContent = `${counter.toFixed(2)} cookies`;
     rateDiv.textContent = `${growthRate.toFixed(2)} cookies/sec`;
     itemDiv.textContent = `A: ${countA} | B: ${countB} | C: ${countC}`;
-    buyButtonA.disabled = counter < 10;
-    buyButtonB.disabled = counter < 100;
-    buyButtonC.disabled = counter < 1000;
+    updateButtonLabels();
+
+    buyButtonA.disabled = counter < costA;
+    buyButtonB.disabled = counter < costB;
+    buyButtonC.disabled = counter < costC;
   }
   lastTime = now;
   requestAnimationFrame(animate);
